@@ -128,7 +128,7 @@ const LoginPage = () => {
         <p className="text-center text-gray-200">
           Don't have an account?{" "}
           <button
-            onClick={() => navigate("/register")}
+            onClick={() => navigate("register")}
             className="font-semibold text-white hover:underline"
           >
             Register
