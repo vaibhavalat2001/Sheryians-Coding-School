@@ -252,7 +252,7 @@ function greet(user?: UserData) {
 
 /*
  * nullish coulision
-*/
+ */
 function welcome(user?: UserData) {
   console.log(user?.name ?? "hello");
 }
