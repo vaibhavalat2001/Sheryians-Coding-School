@@ -21,7 +21,7 @@ async function LLMNode(state, config) {
   for await (const chunk of stream) {
     process.stdout.write(chunk.text);
     aiMessage += chunk.text;
-    console.log(chunk)
+    // console.log(chunk)
   }
   process.stdout.write("\n\n");
   return {

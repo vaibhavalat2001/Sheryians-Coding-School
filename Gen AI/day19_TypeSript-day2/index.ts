@@ -252,7 +252,7 @@ function greet(user?: UserData) {
 
 /*
  * nullish coulision
- */
+*/
 function welcome(user?: UserData) {
   console.log(user?.name ?? "hello");
 }
@@ -262,6 +262,4 @@ welcome({
   email: "vaibhav@gmail.com",
   age: 45,
 });
-
-
 
