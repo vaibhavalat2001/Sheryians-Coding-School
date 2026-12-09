@@ -4,7 +4,7 @@ export default function sendResponse(
   res: Response,
   statusCode: number,
   message: string,
-  data: unknown,
+  data?: unknown,
 ) {
   res.status(statusCode).json({
     message,
