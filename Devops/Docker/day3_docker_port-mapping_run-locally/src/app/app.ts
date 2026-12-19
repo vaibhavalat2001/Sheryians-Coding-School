@@ -14,7 +14,7 @@ app.get("/", (req, res) => {
 
 app.get("/api", (req, res) => {
   res.status(201).json({
-    message: "api created successfully",
+    message: "api created successfull",
   });
 });
 
