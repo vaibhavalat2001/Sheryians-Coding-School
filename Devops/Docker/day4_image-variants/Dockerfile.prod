@@ -16,5 +16,5 @@ WORKDIR /app
 
 COPY --from=stage1 /app .
 
-CMD [ "npm", "run", "start" ]
+CMD [ "/app/dist/server.js" ]
 

@@ -9,11 +9,12 @@ RUN npm install
 
 
 # Stage 2:
-FROM gcr.io/distroless/nodejs22-debian12
+# distroless can't do live reload
+FROM gcr.io/distroless/nodejs22-debian12    
 
 WORKDIR /app
 
 COPY --from=build /app .
 
-CMD [ "npm", "run", "dev" ]
+CMD ["/app/src/server.ts"]
 

@@ -17,9 +17,7 @@ app.get("/api", (req, res) => {
   res.status(201).json({
     message: "api created",
   });
-});
-
-
-
-
+});  
+  
+    
 export default app;
