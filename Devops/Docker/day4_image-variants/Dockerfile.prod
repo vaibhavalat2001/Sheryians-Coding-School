@@ -3,9 +3,13 @@ FROM node:24-slim AS stage1
 
 WORKDIR /app
 
-COPY . .
+COPY ./package.json .
+COPY ./package-lock .
 
 RUN npm install
+
+COPY . .
+
 RUN npm run build
 
 
