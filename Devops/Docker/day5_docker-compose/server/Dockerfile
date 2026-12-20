@@ -1,0 +1,29 @@
+# Stage 1: (The building stage typescript => javascript)
+
+FROM node:24-alpine AS builder 
+
+WORKDIR /builder-app
+
+COPY package*.json .
+
+RUN npm install
+
+COPY . .
+
+RUN npm run build
+
+
+# Stage 2: (The running stage) production
+FROM node:24-alpine AS production
+
+WORKDIR /app
+
+COPY --from=builder ./builder-app/package*.json ./
+
+# ci = clean install
+RUN npm ci --omit=dev   
+
+COPY --from=builder ./builder-app/dist ./dist
+
+CMD [ "node", "./dist/server.js" ]
+
