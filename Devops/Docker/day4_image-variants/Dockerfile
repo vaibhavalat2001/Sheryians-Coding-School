@@ -3,10 +3,12 @@ FROM node:22-slim AS build
 
 WORKDIR /app
 
-COPY . .
+COPY ./package.json .
+COPY ./package-lock.json .
 
 RUN npm install
 
+COPY . .
 
 # Stage 2:
 # distroless can't do live reload
