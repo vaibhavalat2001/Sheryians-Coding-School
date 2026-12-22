@@ -1,5 +1,4 @@
 services: 
-
   server: 
     build:
       context: .
@@ -7,6 +6,9 @@ services:
       - "8080:3000"
     networks: 
       - app-network
+    environment: 
+      - MONGO_URI=mongodb://mongo:27017
+      - REDIS_URI=redis://redis:6379
   
   mongo: 
     image: mongo:9

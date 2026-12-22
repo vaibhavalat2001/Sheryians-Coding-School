@@ -1,11 +1,15 @@
 import express from "express";
 import morgan from "morgan";
-import sendResponse from "../utils/respose.utils.js";
+import sendResponse from "../utils/response.utils.js";
+import notesRouter from "../routers/notes.router.js";
 
 const app = express();
 
 app.use(express.json());
 app.use(morgan("dev"));
+
+// notes router
+app.use("/api/notes", notesRouter);
 
 /*
  *  api/auth/register
@@ -29,7 +33,7 @@ app.get("/api/auth/register", (req, res) => {
   sendResponse(res, 200, "registered successfully");
 });
 
-app.get("api/auth/login", (req, res) => {
+app.get("/api/auth/login", (req, res) => {
   sendResponse(res, 2000, "login successfully");
 });
 
