@@ -5,7 +5,10 @@ class NoteDao {
   private NotesModel: typeof notesModel;
 
   async createNote(note: NotesType): Promise<NotesDocument> {
-    const newNote = await this.NotesModel.create(note);
+    const newNote = await this.NotesModel.create({
+      title: note.title,
+      description: note.description,
+    });
     return newNote;
   }
 
