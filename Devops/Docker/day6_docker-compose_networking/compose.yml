@@ -19,6 +19,8 @@ services:
       retries: 3
     networks: 
       - app-network
+    volumes:
+      - mongo-data:/data/db
 
   redis: 
     image: redis:8
@@ -33,3 +35,6 @@ services:
 networks:
     app-network:
       driver: bridge
+
+volumes:
+  mongo-data:
