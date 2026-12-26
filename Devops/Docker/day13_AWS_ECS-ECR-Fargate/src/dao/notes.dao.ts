@@ -12,11 +12,21 @@ class NoteDao {
     return newNote;
   }
 
-//   async getNote(note: NotesType): Promise<NotesDocument> {
+  async getNote(id: string): Promise<NotesDocument | null> {
+    const note = await this.NotesModel.findById(id);
+    return note;
+  }
 
-//   }
+  async getAllNote(): Promise<NotesDocument[] | null> {
+    const notes = await this.NotesModel.find();
+    return notes;
+  }
 
   constructor(NotesModel: typeof notesModel) {
     this.NotesModel = NotesModel;
   }
 }
+
+const NoteDaoInstance = new NoteDao(notesModel);
+
+export default NoteDaoInstance;
