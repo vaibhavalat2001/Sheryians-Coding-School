@@ -3,6 +3,7 @@ import type { NotesType } from "../types/notes.types.js";
 import NoteDaoInstance from "../dao/notes.dao.js";
 import { sendResponse } from "../utils/sendResponse.utils.js";
 
+//  post: /api/notes
 export async function createNoteController(
   req: Request<{}, {}, NotesType>,
   res: Response,
@@ -14,6 +15,7 @@ export async function createNoteController(
   sendResponse(res, 201, "Note Created successfully", newNote);
 }
 
+//  get:  /api/notes/:id
 export async function getNoteController(
   req: Request<{ id: string }, {}, {}>,
   res: Response,
@@ -29,12 +31,14 @@ export async function getNoteController(
   sendResponse(res, 200, "Note retrieve successfully", note);
 }
 
-export async function getAllNotesController(res: Response, req: Request) {
+//  get:  /api/notes
+export async function getAllNotesController(req: Request, res: Response) {
   const notes = await NoteDaoInstance.getAllNote();
   if (!notes) {
     sendResponse(res, 404, "Notes not found");
     return;
   }
 
-  sendResponse(res, 200, "Notes retrieves successfully");
+  sendResponse(res, 200, "Notes retrieves successfully", notes);
 }
+

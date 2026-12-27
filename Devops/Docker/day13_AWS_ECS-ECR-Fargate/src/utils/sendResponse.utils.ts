@@ -1,6 +1,6 @@
 import type { Response } from "express";
 
-export function sendResponse<T>(
+export function sendResponse<T extends unknown>(
   res: Response,
   statusCode: number,
   message: string,
@@ -11,3 +11,5 @@ export function sendResponse<T>(
     data,
   });
 }
+
+

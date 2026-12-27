@@ -1,5 +1,6 @@
 import notesModel from "../models/notes.model.js";
 import type { NotesDocument, NotesType } from "../types/notes.types.js";
+import type { DeleteResult } from "mongoose";
 
 class NoteDao {
   private NotesModel: typeof notesModel;
@@ -20,6 +21,21 @@ class NoteDao {
   async getAllNote(): Promise<NotesDocument[] | null> {
     const notes = await this.NotesModel.find();
     return notes;
+  }
+
+  async updateNote(id: string, body: NotesType): Promise<NotesDocument | null> {
+    const updatedNote = await this.NotesModel.findByIdAndUpdate(id, body);
+    return updatedNote;
+  }
+
+  async deleteNote(id: string): Promise<NotesDocument | null> {
+    const deletedNote = await this.NotesModel.findByIdAndDelete(id);
+    return deletedNote;
+  }
+
+  async deleteAllNotes(): Promise<DeleteResult> {
+    const deletedNotes = await this.NotesModel.deleteMany({});
+    return deletedNotes;
   }
 
   constructor(NotesModel: typeof notesModel) {

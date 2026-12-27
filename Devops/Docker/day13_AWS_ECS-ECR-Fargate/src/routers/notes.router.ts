@@ -11,7 +11,7 @@ const router = Router();
 router.post("/", createNoteController);
 
 //  get: /api/notes/:id
-router.get("/", getNoteController);
+router.get("/:id", getNoteController);
 
 //  get: /api/notes
 router.get("/", getAllNotesController);
