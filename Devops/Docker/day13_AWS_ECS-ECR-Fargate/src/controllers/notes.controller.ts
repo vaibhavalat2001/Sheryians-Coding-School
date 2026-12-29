@@ -42,3 +42,45 @@ export async function getAllNotesController(req: Request, res: Response) {
   sendResponse(res, 200, "Notes retrieves successfully", notes);
 }
 
+//  put:  /api/notes/:id
+export async function updateNoteController(
+  req: Request<{ id: string }, {}, { title: string; description: string }>,
+  res: Response,
+) {
+  const { id } = req.params;
+  const { title, description } = req.body;
+
+  const updatedNote = await NoteDaoInstance.updateNote(id, {
+    title,
+    description,
+  });
+
+  if (!updatedNote) {
+    sendResponse(res, 404, "Note not found for update.");
+  }
+
+  sendResponse(res, 200, "Note updated successfully", updatedNote);
+}
+
+//  delete: /api/notes/:id
+export async function deleteNoteController(
+  req: Request<{ id: string }, {}, {}>,
+  res: Response,
+) {
+  const { id } = req.params;
+  const deleteNote = await NoteDaoInstance.deleteNote(id);
+  if (!deleteNote) {
+    sendResponse(res, 404, "Note not found for delete.");
+  }
+  sendResponse(res, 200, "Note deleted successfully.", deleteNote);
+}
+
+// delete many: /api/notes
+export async function deleteAllNotesController(req: Request, res: Response) {
+  const deletedNotes = await NoteDaoInstance.deleteAllNotes();
+
+  if (!deletedNotes) {
+    sendResponse(res, 404, "Notes not found for delete.");
+  }
+  sendResponse(res, 200, "All notes deleted successfully.", deletedNotes);
+}
