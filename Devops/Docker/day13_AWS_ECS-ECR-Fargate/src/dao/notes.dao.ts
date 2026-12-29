@@ -24,7 +24,9 @@ class NoteDao {
   }
 
   async updateNote(id: string, body: NotesType): Promise<NotesDocument | null> {
-    const updatedNote = await this.NotesModel.findByIdAndUpdate(id, body);
+    const updatedNote = await this.NotesModel.findByIdAndUpdate(id, body, {
+      new: true,
+    });
     return updatedNote;
   }
 

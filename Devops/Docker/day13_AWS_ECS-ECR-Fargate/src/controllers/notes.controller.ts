@@ -34,9 +34,8 @@ export async function getNoteController(
 //  get:  /api/notes
 export async function getAllNotesController(req: Request, res: Response) {
   const notes = await NoteDaoInstance.getAllNote();
-  if (!notes) {
+  if (notes?.length === 0) {
     sendResponse(res, 404, "Notes not found");
-    return;
   }
 
   sendResponse(res, 200, "Notes retrieves successfully", notes);
